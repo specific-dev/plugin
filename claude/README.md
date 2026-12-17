@@ -1,4 +1,4 @@
-<img src="assets/logo.png" alt="" width="56">
+<img src=".claude-plugin/icon.png" alt="" width="56">
 
 # Specific for Claude Code
 
