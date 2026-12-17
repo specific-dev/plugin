@@ -50,3 +50,9 @@ The plugin contains instructions, with no background process or installation hoo
 Released CLI builds with analytics enabled send usage events to PostHog, including CLI version, platform, a machine-derived identifier and, when available, user and project identifiers. The plugin adds no separate tracking. Keep API keys and verification codes out of chat.
 
 [Documentation](https://docs.specific.dev) · [Dashboard](https://dashboard.specific.dev) · [Report an issue](https://github.com/specific-dev/plugin/issues) · [MIT license](LICENSE)
+
+## Maintaining the Claude plugin
+
+The Claude marketplace and directory both use the `claude/` folder. Submit `specific-dev/plugin` with branch `main` and plugin path `claude`. This keeps Cursor's `.mdc` rules outside the submission.
+
+Edit shared skills, commands, the PNG logo and license at the repository root. Run `sh scripts/sync-claude.sh` to refresh their copies before committing. The script mirrors the skills and commands directories, so edits made only in those copies will be overwritten. CI checks that the copies match. Maintain the Claude README and plugin manifest directly in `claude/`.

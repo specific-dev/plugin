@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "specific",
-      "source": "./",
+      "source": "./claude",
       "description": "Build, run and deploy full-stack apps with Specific. Manage frontend, backend, databases, storage and secrets, from local development to production."
     }
   ],
