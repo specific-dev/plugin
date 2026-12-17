@@ -1,7 +1,7 @@
 {
   "name": "specific",
   "version": "1.1.0",
-  "description": "Run full-stack apps locally, connect Postgres and storage, and deploy to a live URL with the Specific CLI.",
+  "description": "Build, run and deploy full-stack apps with Specific. Manage frontend, backend, databases, storage and secrets, from local development to production.",
   "author": {
     "name": "Specific"
   },
