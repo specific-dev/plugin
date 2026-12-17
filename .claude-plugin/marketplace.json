@@ -1,0 +1,16 @@
+{
+  "name": "specific-dev",
+  "owner": {
+    "name": "Specific"
+  },
+  "plugins": [
+    {
+      "name": "specific",
+      "source": "./",
+      "description": "Run full-stack apps locally, connect Postgres and storage, and deploy to a live URL with the Specific CLI."
+    }
+  ],
+  "metadata": {
+    "description": "Specific CLI workflows for local development and cloud deployments."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "specific",
+  "version": "1.1.0",
+  "description": "Run full-stack apps locally, connect Postgres and storage, and deploy to a live URL with the Specific CLI.",
+  "author": {
+    "name": "Specific",
+    "url": "https://specific.dev"
+  },
+  "homepage": "https://specific.dev",
+  "repository": "https://github.com/specific-dev/plugin",
+  "license": "MIT",
+  "keywords": [
+    "specific",
+    "deployment",
+    "hosting",
+    "postgres",
+    "infrastructure",
+    "local-development"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Specific",
+        "shortDescription": "Deploy full-stack apps",
+        "longDescription": "Use the Specific CLI to run an app locally, configure services and databases in specific.hcl, and deploy to Specific Cloud. Inspect a failed build or share a live URL after deployment. Requires a terminal with the Specific CLI.",
+        "developerName": "Specific",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://specific.dev",
+        "supportURL": "https://github.com/specific-dev/plugin/issues",
+        "termsOfServiceURL": "https://specific.dev/tos",
+        "defaultPrompt": [
+          "Run this app locally with Specific and Postgres.",
+          "Deploy this app to Specific and share the live URL.",
+          "Find out why the latest Specific deployment failed."
+        ],
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

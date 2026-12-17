@@ -1,14 +1,7 @@
 ---
 name: specific-deploy
-description: Deploy the current project to Specific Cloud
+description: Deploy the current app to Specific Cloud and report its URL and status.
+disable-model-invocation: true
 ---
 
-# Deploy to Specific Cloud
-
-Deploy the current project by running:
-
-```bash
-specific deploy
-```
-
-After deploying, the command will output the deployment URL and status.
+Follow the Specific skill in `skills/specific/SKILL.md`. Validate with `specific check`, resolve the intended project and environment, then deploy with `specific deploy --project <id>`. Report the result and any unclaimed account deadline, including on failure.
