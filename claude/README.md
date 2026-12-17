@@ -24,13 +24,21 @@ Or add the marketplace first with `/plugin marketplace add specific-dev/plugin`,
 
 For local work, the agent reads `specific docs`, edits `specific.hcl`, validates it with `specific check` and can run your app with `specific dev`. No account is needed. The CLI may download runtime dependencies and start local resources.
 
-For an existing project, sign in with `specific login` or configure access in your environment. For a new app, `specific login --agent` can reuse existing credentials or register a temporary account for one free-tier project. **Claim a temporary account within 48 hours of registration to keep the app and data.** From the same terminal, run `specific claim --email <your-email>`, open the link, and enter the code directly in the CLI. Keep that session available until the claim is complete.
+For an existing project, sign in with `specific login` or configure access in your environment. For a new app, `specific login --agent` can reuse existing credentials or register a temporary account for one free-tier project. **Claim a temporary account within 48 hours of registration to keep the app running.** Otherwise the account expires and resource cleanup begins. Some registration, deployment and build records remain. From the same terminal, run `specific claim --email <your-email>`, open the link, and enter the code directly in the CLI. Keep that session available until the claim is complete.
 
 ## Data and access
 
-The plugin contains instructions, with no background process or installation hook. Your agent runs CLI commands with your terminal's permissions. Review project scripts before running them. The CLI can fetch documentation and updates. Cloud operations use Specific's API and authentication services. Deployment uploads the app's build context and configuration to Specific and may expose public endpoints. Check which files will be uploaded and keep secrets out of source control. Status and debugging commands can bring project details and build logs into your agent's context.
+The plugin gives your agent instructions. Your agent runs commands with your terminal's permissions and may read project files, command output and build logs. Keep credentials and verification codes out of chat. The CLI can check for updates, fetch documentation and contact Specific and [WorkOS](https://workos.com/legal/privacy) for account access.
 
-Released CLI builds with analytics enabled send usage events to PostHog, including CLI version, platform, a machine-derived identifier and, when available, user and project identifiers. The plugin adds no separate tracking. Keep API keys and verification codes out of chat.
+**Deployment** uploads configuration and source files to Specific. Review the widest build context, including parent folders, tracked files and untracked files that Git allows. Check examples and build output for secrets. Your app may expose public endpoints. Signing out or removing the plugin leaves cloud resources in place.
+
+**CLI analytics** can send command names, versions, platform, deployment outcomes, a device identifier and, when available, user and project IDs to [PostHog](https://posthog.com/privacy). Device activity can be linked to your account. The plugin adds no separate tracking.
+
+With CLI 0.1.250 or later, use `specific --no-analytics check` for one command or set `SPECIFIC_NO_ANALYTICS=1` in your agent's environment for all commands. Older versions may ignore this setting. Opting out leaves existing events, service requests and referral reporting unchanged.
+
+**Referrals** can trigger a report to [Freebuff](https://freebuff.com/privacy-policy) when a referred user signs up, claims an account or their organization first deploys successfully. Reports can include referral and user identifiers, event type and time.
+
+**Feedback** is optional. If enabled in [user settings](https://dashboard.specific.dev/user-settings), feedback sent through the CLI can include your message, account details, CLI version and project context.
 
 For security issues, [report a vulnerability privately](https://github.com/specific-dev/plugin/security/advisories/new) or email [security@specific.dev](mailto:security@specific.dev). Please keep details out of public issues.
 
