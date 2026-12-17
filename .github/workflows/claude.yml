@@ -1,0 +1,33 @@
+name: Claude plugin
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the Claude package for unsupported files
+        run: |
+          unexpected=$(find claude -type f ! -name "*.md" ! -name "*.json" ! -name "*.png" ! -path "claude/LICENSE")
+          if [ -n "$unexpected" ]; then
+            echo "$unexpected"
+            echo "::error::Keep the Claude submission limited to Markdown, JSON, PNG and the license."
+            exit 1
+          fi
+      - name: Check shared files in the Claude submission
+        run: |
+          sh scripts/sync-claude.sh
+          if [ -n "$(git status --porcelain -- claude/)" ]; then
+            git status --short -- claude/
+            echo "::error::Run sh scripts/sync-claude.sh and commit the updated claude/ files."
+            exit 1
+          fi
