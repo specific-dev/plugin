@@ -1,0 +1,16 @@
+{
+  "name": "specific-dev",
+  "owner": {
+    "name": "Specific"
+  },
+  "plugins": [
+    {
+      "name": "specific",
+      "source": "./",
+      "description": "Build, run and deploy full-stack apps with Specific. Manage frontend, backend, databases, storage and secrets, from local development to production."
+    }
+  ],
+  "metadata": {
+    "description": "Specific CLI workflows for local development and cloud deployments."
+  }
+}

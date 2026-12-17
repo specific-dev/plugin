@@ -1,11 +1,9 @@
 ---
-description: Guidelines for writing and modifying specific.hcl configuration files
+description: Configure and validate Specific services and resources
 globs: "**/specific.hcl"
+alwaysApply: false
 ---
 
-When working with `specific.hcl` files:
-
-- ALWAYS run `specific docs` before writing or modifying configuration to get the latest syntax reference
-- ALWAYS run `specific check` after making changes to validate the configuration
-- The `specific.hcl` file should live at the root of the project
-- Use `specific docs [topic]` for detailed documentation on specific resource types (e.g. `specific docs postgres`, `specific docs service`)
+- Keep `specific.hcl` in the project root. Run `specific docs` before editing, then read the relevant topic, such as `specific docs services` or `specific docs postgres`.
+- Use resource references and environment variables for connections. Declare secrets without embedding values. Only expose services intended for public access.
+- Run `specific check` after each change. Confirm the output says the configuration is valid, even when the process exits successfully. Fix errors before starting the app or deploying.
