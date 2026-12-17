@@ -1,21 +1,12 @@
-<img src="assets/logo.svg" alt="" width="56">
+<img src="assets/logo.png" alt="" width="56">
 
-# Specific for coding agents
+# Specific for Claude Code
 
 Run a full-stack app locally, give it a database, or deploy it and share a live URL. This plugin teaches agents to use the [Specific CLI](https://docs.specific.dev/installation) and its built-in documentation. It works in a terminal with the CLI installed. No MCP server or plugin dependencies are required.
 
 ## Install
 
-Choose one method. Install the CLI separately and check it with `specific --version`.
-
-### Codex
-
-```sh
-codex plugin marketplace add specific-dev/plugin
-codex plugin add specific@specific-dev
-```
-
-### Claude Code
+Install the CLI separately and check it with `specific --version`.
 
 Run this in Claude Code on versions supporting single-step marketplace installs.
 
@@ -24,14 +15,6 @@ Run this in Claude Code on versions supporting single-step marketplace installs.
 ```
 
 Or add the marketplace first with `/plugin marketplace add specific-dev/plugin`, then run `/plugin install specific@specific-dev`.
-
-### Cursor and other agents
-
-The Cursor plugin includes rules for `specific.hcl` and `specific.local`, plus `/specific-dev` and `/specific-deploy` commands. To install just the [shared skill](skills/specific/SKILL.md) in a compatible agent, run the following in your project and select the agent.
-
-```sh
-npx skills add specific-dev/plugin --skill specific
-```
 
 ## Try it
 

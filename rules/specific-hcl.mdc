@@ -1,9 +1,0 @@
----
-description: Configure and validate Specific services and resources
-globs: "**/specific.hcl"
-alwaysApply: false
----
-
-- Keep `specific.hcl` in the project root. Run `specific docs` before editing, then read the relevant topic, such as `specific docs services` or `specific docs postgres`.
-- Use resource references and environment variables for connections. Declare secrets without embedding values. Only expose services intended for public access.
-- Run `specific check` after each change. Confirm the output says the configuration is valid, even when the process exits successfully. Fix errors before starting the app or deploying.
