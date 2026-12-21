@@ -6,7 +6,7 @@ Run a full-stack app locally, give it a database, or deploy it and share a live 
 
 ## Install
 
-Install the CLI separately and check it with `specific --version`.
+Install the CLI separately and check `specific --help` for the `analytics` command. See [CLI analytics](https://docs.specific.dev/reference/cli#cli-analytics) for older versions.
 
 Run this in Claude Code on versions supporting single-step marketplace installs.
 
@@ -32,11 +32,9 @@ The plugin gives your agent instructions. Your agent runs commands with your ter
 
 **Deployment** uploads configuration and source files to Specific. Review the widest build context, including parent folders, tracked files and untracked files that Git allows. Check examples and build output for secrets. Your app may expose public endpoints. Signing out or removing the plugin leaves cloud resources in place.
 
-**CLI analytics** can send command names, versions, platform, deployment outcomes, a device identifier and, when available, user and project IDs to [PostHog](https://posthog.com/privacy). Device activity can be linked to your account. The plugin adds no separate tracking.
+**CLI usage analytics** are optional in versions with `specific analytics`. Your agent should ask you before recording a choice. Yes lets Specific use [PostHog](https://posthog.com/privacy) to improve the CLI. This can link commands, outcomes, versions, operating system and a device ID to your account and project. The choice applies to all logins, projects and agent runs sharing this local profile. No or no answer means no CLI analytics. The plugin adds no separate tracking.
 
-With CLI 0.1.250 or later, use `specific --no-analytics check` for one command or set `SPECIFIC_NO_ANALYTICS=1` in your agent's environment for all commands. Older versions may ignore this setting. Opting out leaves existing events, service requests and referral reporting unchanged.
-
-**Referrals** can trigger a report to [Freebuff](https://freebuff.com/privacy-policy) when a referred user signs up, claims an account or their organization first deploys successfully. Reports can include referral and user identifiers, event type and time.
+Run `specific analytics` to check your choice and `specific analytics on` or `specific analytics off` to change it. CI and background updates stay silent in these versions. The leading `--no-analytics` flag, `SPECIFIC_NO_ANALYTICS=1` and `DO_NOT_TRACK=1` override a saved yes. Turning analytics off leaves existing events, service requests and update checks in place. Older releases may send events by default. Overrides work from 0.1.250 onward.
 
 **Feedback** is optional. If enabled in [user settings](https://dashboard.specific.dev/user-settings), feedback sent through the CLI can include your message, account details, CLI version and project context.
 
