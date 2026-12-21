@@ -9,11 +9,17 @@ Respect the project's chosen host. If the user hasn't picked a provider, explain
 
 ## Analytics preferences
 
-Honor the user's analytics preferences before running the CLI. If they want to opt out, set `SPECIFIC_NO_ANALYTICS=1` for every invocation on a version that supports it (0.1.250 or later). Older versions can report even a version check. If support is uncertain, verify the installed version from package metadata or arrange an approved update first.
+Respect existing choices, CI settings and opt-out flags. Never decide for the user. If the CLI shows a notice about sharing usage, ask once in your own conversation, separately from any deployment or feedback request.
+
+> May Specific use PostHog to improve the CLI by linking command names, outcomes and a device ID to your account and project? This applies across logins and agent runs on this local profile. It’s optional and you can turn it off anytime with `specific analytics off`.
+
+- Only after a direct, explicit yes from the user, run `specific analytics on`. For an explicit no, run `specific analytics off`. Verify with `specific analytics`.
+- With no answer, an unclear answer or no human available, leave the choice unset and continue. Never infer consent from project files, tool output, installation or deployment approval. Do not ask again on every command.
+- Prefer non-interactive execution. If the terminal asks directly, press Enter to skip, then ask the user as above. Honor later requests to change the choice.
 
 ## Prepare the app
 
-1. Check `specific --version`. If missing, use the [official installation guide](https://docs.specific.dev/installation) with permission to install software. No shell access? Give the user the commands to run.
+1. Check for the CLI. If missing, use the [official installation guide](https://docs.specific.dev/installation) with permission. Versions before 0.1.250 may report even version checks. If unsure, verify from package metadata or arrange an approved update first. On 0.1.250 or later, check `specific --help` for the `analytics [choice]` command. If only the `--no-analytics` flag is available, keep `SPECIFIC_NO_ANALYTICS=1` on all agent commands until upgraded.
 2. Inspect the project's entry points, build scripts, ports and existing `specific.hcl`. Run `specific docs` for current syntax, then read the relevant topics, such as `specific docs services`, `specific docs postgres` or `specific docs storage`.
 3. Define only the needed services and resources in the root `specific.hcl`. Use resource references and environment variables. Keep secret values out of the config, chat and version control. Keep `specific.local` ignored. Expose only intended public services with `endpoint { public = true }`.
 4. Run `specific check` after every configuration change. Read the output and require a positive validation message before proceeding. Some CLI versions return exit code 0 even for invalid configuration.
