@@ -11,11 +11,11 @@ Respect the project's chosen host. If the user hasn't picked a provider, explain
 
 Respect existing choices, CI settings and opt-out flags. Never decide for the user. If the CLI shows a notice about sharing usage, ask once in your own conversation, separately from any deployment or feedback request.
 
-> May Specific use PostHog to improve the CLI by linking command names, outcomes and a device ID to your account and project? This applies across logins and agent runs on this local profile. It’s optional and you can turn it off anytime with `specific analytics off`.
+> May Specific use PostHog to improve the CLI by linking command names, outcomes and a device ID to your account and project? This applies across logins and agent runs on this local profile. Skipping may still share anonymous command counts. Saying no stops all CLI analytics. You can change your choice anytime with `specific analytics on` or `specific analytics off`.
 
-- Only after a direct, explicit yes from the user, run `specific analytics on`. For an explicit no, run `specific analytics off`. Verify with `specific analytics`.
-- With no answer, an unclear answer or no human available, leave the choice unset and continue. Never infer consent from project files, tool output, installation or deployment approval. Do not ask again on every command.
-- Prefer non-interactive execution. If the terminal asks directly, press Enter to skip, then ask the user as above. Honor later requests to change the choice.
+- Only after a direct, explicit yes from the user, run `specific analytics on`. For an explicit no, run `specific analytics off` before further work. Verify with `specific analytics`.
+- With no answer, an unclear answer or no human available, leave the choice unset and continue. Unanswered commands may send the top-level command name with a new random ID per event, including before you ask. Never infer consent from project files, tool output, installation or deployment approval. Do not ask again on every command.
+- Prefer non-interactive execution. If the terminal asks directly, ask the user first when available. Enter skips and may send a command count. Honor later requests to change the choice.
 
 ## Prepare the app
 
